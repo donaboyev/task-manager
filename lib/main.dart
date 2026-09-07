@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:todo_clone/binding/tasks_binding.dart';
 import 'package:todo_clone/core/constants/app_constants.dart';
+import 'package:todo_clone/core/services/app_update_service.dart';
 import 'package:todo_clone/routes/app_pages.dart';
 import 'package:todo_clone/routes/app_routes.dart';
 import 'package:todo_clone/ui/tasks/tasks_screen.dart';
@@ -32,6 +33,14 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      AppUpdateService.checkForUpdate();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
